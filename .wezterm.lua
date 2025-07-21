@@ -22,7 +22,8 @@ config.initial_rows = 40
 -- config.max_fps = 90
 
 -- Nerdfont
--- config.font = wezterm.font("DejaVuSansM Nerd Font Mono")
+-- note: download `Symbols Nerd Font` and `Cousine Nerd Font` from https://www.nerdfonts.com/font-downloads
+-- config.font = wezterm.font("Cousine Nerd Font")
 
 -- Windows Config
 -- config.default_prog = { "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" }
