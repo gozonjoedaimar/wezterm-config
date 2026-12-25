@@ -1,37 +1,34 @@
-# Windows PowerShell Prompt formatting
+# Portable Windows PowerShell prompt
+
+`powershell/wezterm-prompt.ps1` contains the folder and Git branch prompt, plus
+directory reporting so WezTerm can update its automatic directory titles.
+
+On another Windows device:
+
+1. Clone or copy this repository to `$HOME\.wezterm`.
+2. Add `$HOME\.wezterm\bin` to your user PATH and open a new terminal.
+3. Run `wt init`.
+4. Open a new PowerShell tab, or run `. $PROFILE` in your current tab.
+
+`wt init` installs the prompt for Windows PowerShell, which this WezTerm setup
+uses. It backs up an existing profile before adding a loading line and leaves
+the rest of the profile in place. Running it again does not duplicate that line.
+Keep the repository at its installed location; the profile loads the prompt
+directly from it. To install for PowerShell 7 instead, run this from PowerShell 7:
 
 ```powershell
-# How to add to your ps profile
-# edit you ps profile via
-# nvim $profile # or
-# code $profile
-# and add the following
+& "$HOME\.wezterm\powershell\install-profile.ps1"
+```
 
-function prompt {
-  $basename = Split-Path -Path (Get-Location) -Leaf
+This command installs the prompt only. WezTerm's Lua configuration must also
+contain the directory title handlers. The active Lua configuration normally
+lives at `$HOME\.wezterm.lua`; it is separate from the repository copy.
 
-  # Check if in a git repository
-  $gitRepo = try {
-    git rev-parse --is-inside-work-tree 2>$null
-  } catch {
-    $null
-  }
+Tab commands:
 
-  if ($gitRepo -eq "true") {
-    # Get the current branch
-    $branch = try {
-      git branch --show-current 2>$null
-    } catch {
-      $null
-    }
-
-    if ($branch) {
-      "$basename (git:$branch)> "
-    } else {
-      "$basename> " # In git repo, but no branch
-    }
-  } else {
-    "$basename> " # Not in git repo
-  }
-}
+```text
+wt t "Tab name"      Custom tab title
+wt dir               Automatic dir: folder title
+wt p "Project name"  proj: project title
+wt init              Install the portable PowerShell prompt
 ```
