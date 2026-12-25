@@ -3,7 +3,30 @@ local wezterm = require("wezterm")
 
 -- Window title behavior
 wezterm.on("format-window-title", function(tab)
-	return tab.tab_title or tab.active_pane.title
+	local pane = tab.active_pane
+	local cwd = pane.current_working_dir
+	if not cwd then
+		return pane.title
+	end
+
+	local path = cwd.file_path:gsub("[/\\]+$", "")
+	return path:match("([^/\\]+)$") or cwd.file_path
+end)
+
+-- Default tab title follows the current directory; wt can override it.
+wezterm.on("format-tab-title", function(tab)
+	if tab.tab_title and tab.tab_title ~= "" then
+		return tab.tab_title
+	end
+
+	local pane = tab.active_pane
+	local cwd = pane.current_working_dir
+	if not cwd then
+		return pane.title
+	end
+
+	local path = cwd.file_path:gsub("[/\\]+$", "")
+	return "dir: " .. (path:match("([^/\\]+)$") or cwd.file_path)
 end)
 
 -- This will hold the configuration.
@@ -12,23 +35,18 @@ local act = wezterm.action
 
 -- User configuration
 config.color_scheme = "Tokyo Night"
-config.initial_cols = 150
-config.initial_rows = 40
+-- config.font = wezterm.font("DejaVuSansM Nerd Font")
+config.font = wezterm.font("Cousine Nerd Font")
+config.font_size = 11.0
+config.line_height = 1.25
+config.default_prog = { "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" }
+config.initial_cols = 180
+config.initial_rows = 30
 
--- Render mode
--- config.front_end = "WebGpu"
--- Available options: "Software", "WebGpu", "OpenGL"
--- Max fps: default 60
--- config.max_fps = 90
-
--- Nerdfont
--- note: download `Symbols Nerd Font` and `Cousine Nerd Font` from https://www.nerdfonts.com/font-downloads
--- config.font = wezterm.font("Cousine Nerd Font")
-
--- Windows Config
--- config.default_prog = { "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" }
--- config.font_size = 11.0
--- config.line_height = 1.25
+-- Render configuration
+config.front_end = "Software"
+config.max_fps = 200
+-- Available options: "Software", "OpenGL", "WebGpu"
 
 -- Keybindings
 
@@ -49,7 +67,7 @@ config.keys = {
 	{ key = "0", mods = "ALT", action = act.PaneSelect({ mode = "SwapWithActive" }) },
 	-- close active pane
 	{ key = "w", mods = "CTRL|SHIFT|ALT", action = act.CloseCurrentPane({ confirm = false }) },
-	-- activate copy mode
+	-- copy mode
 	{ key = "[", mods = "CTRL", action = act.ActivateCopyMode },
 }
 
