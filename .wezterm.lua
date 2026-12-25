@@ -1,5 +1,6 @@
 -- Pull in the wezterm API
 local wezterm = require("wezterm")
+local is_windows = wezterm.target_triple:find("windows", 1, true) ~= nil
 
 -- Window title behavior
 wezterm.on("format-window-title", function(tab)
@@ -42,15 +43,21 @@ local act = wezterm.action
 -- User configuration
 config.color_scheme = "Tokyo Night"
 -- config.font = wezterm.font("DejaVuSansM Nerd Font")
-config.font = wezterm.font("Cousine Nerd Font")
+config.font = wezterm.font_with_fallback({ "Cousine Nerd Font", "DejaVu Sans Mono" })
 config.font_size = 11.0
 config.line_height = 1.25
-config.default_prog = { "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" }
+-- On Linux, leave default_prog unset to use the user's normal shell.
+if is_windows then
+	config.default_prog = { "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe" }
+end
 config.initial_cols = 180
 config.initial_rows = 30
 
 -- Render configuration
-config.front_end = "Software"
+-- Keep the Windows renderer preference; use the default renderer on Linux.
+if is_windows then
+	config.front_end = "Software"
+end
 config.max_fps = 200
 -- Available options: "Software", "OpenGL", "WebGpu"
 
