@@ -16,5 +16,5 @@ if %ERRORLEVEL% neq 0 (
     exit /b 1
 )
 
-wezterm cli set-tab-title "proj: %~1"
+wezterm cli set-tab-title "proj:%~1"
 exit /b %ERRORLEVEL%

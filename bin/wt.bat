@@ -41,7 +41,7 @@ exit /b 1
 :help
 echo Usage:
 echo   wt t "Tab name"     Set a custom tab title
-echo   wt dir              Restore the automatic dir: folder title
-echo   wt p "Project name" Set a proj: project title
+echo   wt dir              Restore the automatic dir:folder title
+echo   wt p "Project name" Set a proj:project title
 echo   wt init             Install the portable PowerShell prompt
 exit /b 0

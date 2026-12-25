@@ -9,14 +9,20 @@ wezterm.on("format-window-title", function(tab)
 		return pane.title
 	end
 
-	local path = cwd.file_path:gsub("[/\\]+$", "")
-	return path:match("([^/\\]+)$") or cwd.file_path
+	-- Keep the full path; remove the URL-style leading slash before Windows drives.
+	local path = cwd.file_path:gsub("^/(%a:)", "%1")
+	local title = tab.tab_title
+	if title and title ~= "" then
+		title = title:gsub("^proj:%s*", "proj:")
+		return path .. " (" .. title .. ")"
+	end
+	return path
 end)
 
 -- Default tab title follows the current directory; wt can override it.
 wezterm.on("format-tab-title", function(tab)
 	if tab.tab_title and tab.tab_title ~= "" then
-		return tab.tab_title
+		return tab.tab_title:gsub("^proj:%s*", "proj:")
 	end
 
 	local pane = tab.active_pane
@@ -26,7 +32,7 @@ wezterm.on("format-tab-title", function(tab)
 	end
 
 	local path = cwd.file_path:gsub("[/\\]+$", "")
-	return "dir: " .. (path:match("([^/\\]+)$") or cwd.file_path)
+	return "dir:" .. (path:match("([^/\\]+)$") or cwd.file_path)
 end)
 
 -- This will hold the configuration.

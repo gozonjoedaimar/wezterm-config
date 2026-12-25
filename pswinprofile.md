@@ -28,7 +28,7 @@ Tab commands:
 
 ```text
 wt t "Tab name"      Custom tab title
-wt dir               Automatic dir: folder title
-wt p "Project name"  proj: project title
+wt dir               Automatic dir:folder title
+wt p "Project name"  proj:project title
 wt init              Install the portable PowerShell prompt
 ```
